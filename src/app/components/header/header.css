@@ -1,0 +1,123 @@
+/* ======== NAVBAR GENERAL ======== */
+.navbar {
+  background-color: #0e2439;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0.8rem 2rem;
+  font-family: 'Poppins', sans-serif;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* ======== LOGO ======== */
+.navbar-logo img {
+  height: 40px;
+}
+
+/* ======== ESPACIADOR FLEXIBLE ======== */
+.navbar-spacer {
+  flex-grow: 1;
+}
+
+/* ======== BOTÓN HAMBURGUESA ======== */
+.navbar-toggle {
+  display: none;
+  font-size: 1.8rem;
+  color: #f36b21;
+  cursor: pointer;
+  z-index: 1200;
+}
+
+/* ======== MENÚ DESKTOP ======== */
+.navbar-menu {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  transition: all 0.4s ease;
+}
+
+/* ======== ENLACES ======== */
+.navbar-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #f5e6b5;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.navbar-link i {
+  font-size: 1.1rem;
+}
+
+.navbar-link:hover {
+  color: #ffffff;
+}
+
+/* ======== ENLACE ESPECIAL (INGRESAR) ======== */
+.special-link {
+  background-color: transparent;
+  padding: 0.4rem 1rem;
+  border-radius: 20px;
+  transition: all 0.3s ease;
+}
+
+
+/* ======== RESPONSIVE ======== */
+@media (max-width: 768px) {
+  .navbar-toggle {
+    display: block;
+  }
+
+  .navbar-menu {
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: -250px;
+    height: 100vh;
+    width: 250px;
+    background-color: #0e2439;
+    padding: 2rem 1.5rem;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.3);
+    justify-content: flex-start;
+    align-items: flex-start;
+    transition: left 0.3s ease;
+    z-index: 1100;
+  }
+
+  .navbar-menu.active {
+    left: 0;
+  }
+
+  .navbar-link {
+    width: 100%;
+    padding: 1rem 0;
+    font-size: 1.1rem;
+  }
+
+  .navbar-link i {
+    font-size: 1.3rem;
+  }
+
+  .overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 1000;
+  }
+
+  .overlay.active {
+    display: block;
+  }
+}

@@ -1,0 +1,33 @@
+<nav class="navbar">
+  <!-- ===== LOGO ===== -->
+  <div class="navbar-logo">
+    <img src="/logo2.webp" alt="All Tickets Logo" />
+  </div>
+
+  <!-- ===== ESPACIADOR ===== -->
+  <div class="navbar-spacer"></div>
+
+  <!-- ===== MENÚ ===== -->
+  <div class="navbar-menu" id="navbarMenu">
+    <a routerLink="/know" class="navbar-link">
+      <i class=""></i> Conócenos
+    </a>
+    <a routerLink="/home" class="navbar-link">
+      <i class="fas fa-home"></i> Home
+    </a>
+    <a routerLink="/record" class="navbar-link">
+      <i class="fas fa-id-card"></i> Registro
+    </a>
+    <a routerLink="/enter" class="navbar-link special-link">
+      <i class="fas fa-sign-in-alt"></i> Ingresar
+    </a>
+  </div>
+
+  <!-- ===== BOTÓN HAMBURGUESA ===== -->
+  <div class="navbar-toggle" id="menuToggle" (click)="toggleMenu()">
+    <i class="fas fa-bars"></i>
+  </div>
+
+  <!-- ===== FONDO OSCURO ===== -->
+  <div class="overlay" id="overlay" (click)="toggleMenu()"></div>
+</nav>

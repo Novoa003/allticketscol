@@ -1,0 +1,84 @@
+<div class="home-container">
+  <app-carousel></app-carousel>
+
+    <div class="buscador-container">
+    <h2 class="eventos-titulo">EVENTOS</h2>
+
+    <div class="buscador">
+            <div class="buscar-input">
+        <i class="fas fa-search"></i>
+        <input 
+          type="text" 
+          placeholder="Buscar por nombre/artista"
+          [(ngModel)]="busquedaNombre"
+          (input)="aplicarFiltros()"
+        >
+      </div>
+
+            <div class="selector-dropdown">
+        <button class="dropdown-btn" [class.active]="mostrarCiudades" (click)="toggleCiudades()">
+          <i class="fas fa-caret-down"></i>
+          <span>{{ ciudadSeleccionada || 'Selecciona ciudad' }}</span>
+        </button>
+        <div class="dropdown-menu" [class.show]="mostrarCiudades">
+          <div class="dropdown-item" [class.selected]="!ciudadSeleccionada" (click)="seleccionarCiudad('')">
+            Todas las ciudades
+          </div>
+          @for(ciudad of ciudades; track ciudad) {
+            <div class="dropdown-item" [class.selected]="ciudadSeleccionada === ciudad" (click)="seleccionarCiudad(ciudad)">
+              {{ ciudad }}
+            </div>
+          }
+        </div>
+      </div>
+
+            <div class="selector-dropdown">
+        <button class="dropdown-btn" [class.active]="mostrarGeneros" (click)="toggleGeneros()">
+          <i class="fas fa-caret-down"></i>
+          <span>{{ generoSeleccionado || 'Selecciona género' }}</span>
+        </button>
+        <div class="dropdown-menu" [class.show]="mostrarGeneros">
+          <div class="dropdown-item" [class.selected]="!generoSeleccionado" (click)="seleccionarGenero('')">
+            Todos los géneros
+          </div>
+          @for(genero of generos; track genero) {
+            <div class="dropdown-item" [class.selected]="generoSeleccionado === genero" (click)="seleccionarGenero(genero)">
+              {{ genero }}
+            </div>
+          }
+        </div>
+      </div>
+
+            <button class="btn-buscar" (click)="buscar()">Buscar</button>
+    </div>
+  </div>
+
+    <section class="conciertos">
+    @for(concierto of conciertosFiltrados; track concierto.nombre){
+      <article class="concierto">
+        <img [src]="concierto.imagen" [alt]="concierto.nombre">
+        <div class="concierto-info">
+          <h3>{{ concierto.nombre }}</h3>
+          <div class="detalles">
+            <p><i class="far fa-calendar-alt"></i> {{ concierto.fecha }}</p>
+            <p><i class="far fa-clock"></i> {{ concierto.hora }}</p>
+            <p><i class="fas fa-map-marker-alt"></i> {{ concierto.ubicacion }}</p>
+          </div>
+          <button class="btn-info">Info.</button>
+        </div>
+      </article>
+    } @empty {
+      <div class="no-resultados">
+        <i class="fas fa-search"></i>
+        <p>No se encontraron conciertos con estos criterios</p>
+        <button (click)="limpiarFiltros()">Limpiar filtros</button>
+      </div>
+    }
+  </section>
+
+    <div class="whatsapp-btn-fijo">
+        <a href="https://wa.me/573209644716" target="_blank" aria-label="Contactar por WhatsApp">
+      <i class="fab fa-whatsapp"></i>
+    </a>
+  </div>
+</div>
